@@ -31,6 +31,14 @@ DoNotDestruct<ConcurrentMap<const ::android::hidl::base::V1_0::IBase*,
                             wp<::android::hardware::BHwBinder>>>
         gBnMap{};
 
+// Deprecated; kept for ABI compatibility with vendor code built against older
+// libhidlbase. Use getBnConstructorMap().
+DoNotDestruct<BnConstructorMap> gBnConstructorMap{};
+
+// Deprecated; kept for ABI compatibility with vendor code built against older
+// libhidlbase. Use getBsConstructorMap().
+DoNotDestruct<BsConstructorMap> gBsConstructorMap{};
+
 // TODO(b/122472540): replace with single, hidden map
 DoNotDestruct<ConcurrentMap<wp<::android::hidl::base::V1_0::IBase>, SchedPrio>> gServicePrioMap{};
 DoNotDestruct<ConcurrentMap<wp<::android::hidl::base::V1_0::IBase>, bool>> gServiceSidMap{};
